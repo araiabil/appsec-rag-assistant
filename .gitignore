@@ -1,0 +1,15 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Vector DB data (generated)
+qdrant_storage/
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
