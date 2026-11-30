@@ -1,0 +1,102 @@
+[
+  {
+    "id": "AS-001",
+    "title": "SQL Injection",
+    "owasp_category": "A03:2021 - Injection",
+    "cwe": "CWE-89",
+    "severity": "High",
+    "source": "OWASP Top 10 2021; CWE-89 (summary)",
+    "tags": ["injection", "sql", "database", "input-validation"],
+    "text": "SQL injection happens when untrusted input is concatenated into a SQL query, so the attacker can change the query logic. Typical impact includes reading or modifying data, bypassing authentication, and in some databases executing OS commands. Prevention: use parameterized queries or prepared statements for all data values, use an ORM safely (avoid raw string building inside it), validate input against an allow-list where possible, and apply least privilege to the database account. Escaping alone is not a reliable defense."
+  },
+  {
+    "id": "AS-002",
+    "title": "Cross-Site Scripting (XSS)",
+    "owasp_category": "A03:2021 - Injection",
+    "cwe": "CWE-79",
+    "severity": "High",
+    "source": "OWASP Top 10 2021; CWE-79 (summary)",
+    "tags": ["xss", "browser", "output-encoding", "javascript"],
+    "text": "Cross-Site Scripting occurs when an application includes untrusted data in a web page without proper encoding, and the browser executes it as script. It can be reflected, stored, or DOM-based. Impact includes session theft, actions on behalf of the user, and content manipulation. Prevention: context-aware output encoding (HTML, attribute, JavaScript, URL), using frameworks that auto-escape by default and avoiding unsafe sinks such as innerHTML, a restrictive Content Security Policy, and HttpOnly cookies."
+  },
+  {
+    "id": "AS-003",
+    "title": "Broken Access Control and Insecure Direct Object References (IDOR)",
+    "owasp_category": "A01:2021 - Broken Access Control",
+    "cwe": "CWE-639",
+    "severity": "High",
+    "source": "OWASP Top 10 2021; CWE-639 (summary)",
+    "tags": ["access-control", "idor", "authorization", "api"],
+    "text": "Broken access control means users can act outside their intended permissions. IDOR is a common form: the application uses a user-supplied identifier (for example /api/invoices/1234) to access an object without checking that the current user owns it. Attackers enumerate IDs to read other users' data. Prevention: enforce authorization on every request on the server side, check object ownership and not only the user's role, use indirect or unguessable identifiers in addition to (not instead of) authorization checks, and deny by default."
+  },
+  {
+    "id": "AS-004",
+    "title": "Insecure Password Storage",
+    "owasp_category": "A02:2021 - Cryptographic Failures",
+    "cwe": "CWE-916",
+    "severity": "High",
+    "source": "OWASP Top 10 2021; OWASP Password Storage Cheat Sheet (summary)",
+    "tags": ["passwords", "hashing", "cryptography", "storage"],
+    "text": "Storing passwords in plain text, with reversible encryption, or with fast unsalted hashes (MD5, SHA-1, plain SHA-256) allows attackers to recover passwords after a database leak. Recommended practice: hash passwords with a slow, memory-hard or adaptive algorithm such as Argon2id (preferred), scrypt, bcrypt, or PBKDF2 with a high iteration count; use a unique random salt per password (handled automatically by these libraries); never log or return password hashes or plain passwords."
+  },
+  {
+    "id": "AS-005",
+    "title": "Identification and Authentication Failures",
+    "owasp_category": "A07:2021 - Identification and Authentication Failures",
+    "cwe": "CWE-307",
+    "severity": "Medium",
+    "source": "OWASP Top 10 2021; CWE-307 (summary)",
+    "tags": ["authentication", "brute-force", "mfa", "session"],
+    "text": "Authentication weaknesses include no protection against brute force or credential stuffing, weak or default credentials, missing multi-factor authentication for sensitive actions, predictable or long-lived session identifiers, and exposing session IDs in URLs. Prevention: rate limit and lock out login attempts with backoff, enforce MFA for privileged accounts, regenerate session IDs after login, set session timeouts, and use a vetted identity provider or framework instead of custom authentication code."
+  },
+  {
+    "id": "AS-006",
+    "title": "Server-Side Request Forgery (SSRF)",
+    "owasp_category": "A10:2021 - Server-Side Request Forgery",
+    "cwe": "CWE-918",
+    "severity": "High",
+    "source": "OWASP Top 10 2021; CWE-918 (summary)",
+    "tags": ["ssrf", "network", "cloud-metadata", "url-validation"],
+    "text": "SSRF happens when the server fetches a URL supplied by the user without validation, letting the attacker reach internal services, localhost, or cloud metadata endpoints such as 169.254.169.254. Impact can include credential theft from cloud metadata and access to internal admin panels. Prevention: allow-list destination hosts and schemes, resolve DNS and block private, loopback, and link-local IP ranges (also after redirects), disable unneeded URL schemes, enforce network segmentation, and require IMDSv2 or equivalent on cloud instances."
+  },
+  {
+    "id": "AS-007",
+    "title": "Cross-Site Request Forgery (CSRF)",
+    "owasp_category": "A01:2021 - Broken Access Control",
+    "cwe": "CWE-352",
+    "severity": "Medium",
+    "source": "OWASP Top 10 2021; CWE-352 (summary)",
+    "tags": ["csrf", "cookies", "session", "state-changing"],
+    "text": "CSRF tricks a logged-in user's browser into sending a state-changing request to a site where the user is authenticated, for example a money transfer triggered from a malicious page. Prevention: use anti-CSRF tokens tied to the session for state-changing requests, set SameSite cookie attributes (Lax or Strict), require re-authentication for critical actions, and verify the Origin or Referer header. Many modern frameworks provide CSRF protection that should be kept enabled."
+  },
+  {
+    "id": "AS-008",
+    "title": "Vulnerable and Outdated Components",
+    "owasp_category": "A06:2021 - Vulnerable and Outdated Components",
+    "cwe": "CWE-1104",
+    "severity": "Medium",
+    "source": "OWASP Top 10 2021; CWE-1104 (summary)",
+    "tags": ["dependencies", "sca", "supply-chain", "patching"],
+    "text": "Applications often depend on libraries and frameworks with known vulnerabilities. Attackers exploit public CVEs in outdated components. Prevention: maintain an inventory of components (SBOM), run software composition analysis (SCA) tools such as OWASP Dependency-Check, pip-audit, npm audit, or Dependabot in CI, remove unused dependencies, pin versions with lock files, and define an SLA for patching high-severity issues."
+  },
+  {
+    "id": "AS-009",
+    "title": "Hardcoded Credentials and Secrets",
+    "owasp_category": "A07:2021 - Identification and Authentication Failures",
+    "cwe": "CWE-798",
+    "severity": "High",
+    "source": "CWE-798 (summary); OWASP Secrets Management Cheat Sheet (summary)",
+    "tags": ["secrets", "credentials", "api-keys", "git"],
+    "text": "Hardcoded credentials, API keys, or tokens in source code or configuration files can be extracted by anyone with repository access, and they often end up in version history even after deletion. Prevention: load secrets from environment variables or a secrets manager (for example HashiCorp Vault or a cloud KMS-backed store), add secret scanning to pre-commit hooks and CI (for example gitleaks or truffleHog), rotate any secret that was exposed, and keep .env files out of version control."
+  },
+  {
+    "id": "AS-010",
+    "title": "Security Misconfiguration and Missing Security Headers",
+    "owasp_category": "A05:2021 - Security Misconfiguration",
+    "cwe": "CWE-693",
+    "severity": "Low",
+    "source": "OWASP Top 10 2021; OWASP Secure Headers Project (summary)",
+    "tags": ["headers", "configuration", "hsts", "csp", "hardening"],
+    "text": "Security misconfiguration includes default accounts, verbose error messages with stack traces, unnecessary features enabled, and missing HTTP security headers. Recommended headers: Content-Security-Policy to limit script sources, Strict-Transport-Security to enforce HTTPS, X-Content-Type-Options: nosniff, and frame protection via frame-ancestors in CSP or X-Frame-Options. Prevention also includes a repeatable hardening process for all environments, disabling debug mode in production, and generic error pages for users."
+  }
+]
